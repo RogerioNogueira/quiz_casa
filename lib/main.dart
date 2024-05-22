@@ -1,8 +1,7 @@
-import 'dart:ffi';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/widgets.dart';
+
+
 
 void main() {
   runApp(const MainApp());
@@ -10,6 +9,10 @@ void main() {
 
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
+
+  void responder() {
+    print('Pergunta respondida ! ');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,22 +28,21 @@ class MainApp extends StatelessWidget {
           body: Column(
             children: <Widget>[
               Text(perguntas.elementAt(0)),
-              const ElevatedButton(
-                child: Text('Resposta 1'),
-                onPressed: null,
+              ElevatedButton(
+                onPressed: responder,
+                child: const Text('Resposta 1'),
               ),
-              const ElevatedButton(
-                child: Text('Resposta 2'),
-                onPressed: null,
+              ElevatedButton(
+                onPressed: responder,
+                child: const Text('Resposta 2'),
               ),
-              const ElevatedButton(
-                child: Text('Resposta 3'),
-                onPressed: null,
+              ElevatedButton(
+                onPressed: responder,
+                child: const Text('Respostas 3'),
               ),
               Text(perguntas.elementAt(1)),
             ],
-          )
-      ),
+          )),
     );
   }
 }
