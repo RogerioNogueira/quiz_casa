@@ -1,17 +1,22 @@
-
 import 'package:flutter/material.dart';
-
-
+import 'package:quiz_casa/resposta.dart';
+import './questao.dart';
+import './respostas.dart';
 
 void main() {
-  runApp(const MainApp());
+  runApp(const PerguntaApp());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class _PerguntaAppState extends State<PerguntaApp> {
+  var _perguntaSelecionada = 0;
 
-  void responder() {
+  void _responder() {
+    setState(() {
+      _perguntaSelecionada++;
+    });
+
     print('Pergunta respondida ! ');
+    print(_perguntaSelecionada);
   }
 
   @override
@@ -27,22 +32,22 @@ class MainApp extends StatelessWidget {
               title: const Text('Perguntas'), backgroundColor: Colors.blue),
           body: Column(
             children: <Widget>[
-              Text(perguntas.elementAt(0)),
-              ElevatedButton(
-                onPressed: responder,
-                child: const Text('Resposta 1'),
-              ),
-              ElevatedButton(
-                onPressed: responder,
-                child: const Text('Resposta 2'),
-              ),
-              ElevatedButton(
-                onPressed: responder,
-                child: const Text('Respostas 3'),
-              ),
-              Text(perguntas.elementAt(1)),
+              Questao(perguntas.elementAt(_perguntaSelecionada)),
+              Resposta('Resposta 1'),
+              Resposta('Resposta 2'),
+              Resposta('Resposta 3'),
+              
             ],
           )),
     );
+  }
+}
+
+class PerguntaApp extends StatefulWidget {
+  const PerguntaApp({super.key});
+
+  @override
+  _PerguntaAppState createState() {
+    return _PerguntaAppState();
   }
 }
